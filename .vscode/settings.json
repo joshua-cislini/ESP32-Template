@@ -1,15 +1,19 @@
 {
     "C_Cpp.intelliSenseEngine": "disabled",
     "C_Cpp.formatting": "clangFormat",
-    "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
     "[c][cpp]": {
-        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd"
+        "editor.defaultFormatter": "llvm-vs-code-extensions.vscode-clangd",
+        "editor.formatOnSave": true
     },
     "clangd.arguments": [
         "--background-index",
         "--clang-tidy",
         "--completion-style=detailed",
         "--header-insertion=never",
-        "--query-driver=C:/Users/Joshua/.platformio/packages/toolchain-xtensa-esp-elf/bin/*,C:/Users/Joshua/.platformio/packages/toolchain-xtensa-esp32s3/bin/*"
-    ]
+        "--query-driver=**/*gcc*,**/*g++*,**/*clang*,**/cc*"
+    ],
+    "files.exclude": {
+        "**/.cache": true,
+        "**/.pio": true
+    }
 }

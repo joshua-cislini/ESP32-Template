@@ -1,11 +1,18 @@
+PlatformIO test suites live in separate subdirectories:
 
-This directory is intended for PlatformIO Test Runner and project tests.
+    test/test_module/test_main.c
 
-Unit Testing is a software testing method by which individual units of
-source code, sets of one or more MCU program modules together with associated
-control data, usage procedures, and operating procedures, are tested to
-determine whether they are fit for use. Unit testing finds problems early
-in the development cycle.
+Run all host-side suites with:
 
-More information about PlatformIO Unit Testing:
-- https://docs.platformio.org/en/latest/advanced/unit-testing/index.html
+    python tools/pio.py test -e native
+
+Run one suite with:
+
+    python tools/pio.py test -e native -f test_module
+
+The native environment compiles portable sources from src/ but excludes
+src/main.cpp, so tests do not require Arduino or a connected board. Hardware
+integration must be tested separately on the LilyGO board.
+
+PlatformIO Test Runner documentation:
+https://docs.platformio.org/en/latest/advanced/unit-testing/index.html

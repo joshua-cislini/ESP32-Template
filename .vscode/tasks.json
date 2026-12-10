@@ -1,0 +1,80 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Build firmware",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "run", "-e", "lilygo-t-display-s3"],
+            "group": { "kind": "build", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Build release firmware",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "run", "-e", "lilygo-t-display-s3-release"],
+            "group": "build",
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Test native modules",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "test", "-e", "native"],
+            "group": { "kind": "test", "isDefault": true },
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Upload firmware",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "run", "-e", "lilygo-t-display-s3", "-t", "upload"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Monitor serial",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "device", "monitor"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Generate compilation database",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "run", "-e", "lilygo-t-display-s3", "-t", "compiledb"],
+            "runOptions": { "runOn": "folderOpen" },
+            "presentation": { "reveal": "never", "close": true },
+            "problemMatcher": []
+        },
+        {
+            "label": "Format sources",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/quality.py", "format"],
+            "problemMatcher": []
+        },
+        {
+            "label": "Check formatting",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/quality.py", "format-check"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Analyze portable modules",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/quality.py", "tidy"],
+            "problemMatcher": ["$gcc"]
+        },
+        {
+            "label": "Clean build outputs",
+            "type": "process",
+            "command": "python",
+            "args": ["tools/pio.py", "run", "-e", "lilygo-t-display-s3", "-e", "lilygo-t-display-s3-release", "-e", "native", "-t", "clean"],
+            "problemMatcher": []
+        }
+    ]
+}

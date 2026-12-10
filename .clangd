@@ -11,3 +11,10 @@ CompileFlags:
     - "c++"
     - "-include"
     - "Arduino.h"
+---
+If:
+  PathMatch: .*\.c$
+CompileFlags:
+  Add:
+    - "-x"
+    - "c"

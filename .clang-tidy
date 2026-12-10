@@ -1,0 +1,36 @@
+# Pragmatic correctness and maintainability checks for mixed C/C++ sources.
+# Run with: python tools/quality.py tidy
+
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  clang-analyzer-*,
+  misc-*,
+  performance-*,
+  portability-*,
+  readability-*,
+  -bugprone-easily-swappable-parameters,
+  -bugprone-assignment-in-if-condition,
+  -bugprone-branch-clone,
+  -cert-err33-c,
+  -cert-str34-c,
+  -misc-include-cleaner,
+  -misc-use-internal-linkage,
+  -readability-braces-around-statements,
+  -readability-identifier-length,
+  -readability-identifier-naming,
+  -readability-magic-numbers,
+  -readability-function-cognitive-complexity,
+  -readability-avoid-unconditional-preprocessor-if,
+  -readability-uppercase-literal-suffix,
+  -clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling
+
+HeaderFilterRegex: '^.*[/\\](include|src|test)[/\\].*$'
+ExcludeHeaderFilterRegex: '^.*[/\\](\.platformio|\.pio|lib)[/\\].*$'
+WarningsAsErrors: ''
+FormatStyle: file
+
+CheckOptions:
+  - key: readability-function-size.LineThreshold
+    value: "120"
